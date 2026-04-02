@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Health Risk Predictor</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      margin:0;
+      padding:0;
+    }
+    header{
+      background:#3f51b5;
+      color:white;
+      padding:15px;
+      text-align:center;
+      font-size:24px;
+    }
+    .container{
+      width:90%;
+      max-width:900px;
+      margin:20px auto;
+      background:white;
+      padding:20px;
+      border-radius:8px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    h2{
+      color:#3f51b5;
+    }
+    label{
+      display:block;
+      margin-top:10px;
+    }
+    input, select{
+      width:100%;
+      padding:8px;
+      margin-top:5px;
+    }
+    button{
+      margin-top:15px;
+      padding:10px 15px;
+      background:#3f51b5;
+      color:white;
+      border:none;
+      cursor:pointer;
+      border-radius:4px;
+    }
+    .result{
+      margin-top:15px;
+      font-weight:bold;
+      font-size:18px;
+    }
+    .success{
+      color:green;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Smart Health Risk Predictor & Appointment System
+</header>
+
+<div class="container">
+  <h2>Health Risk Predictor</h2>
+
+  <label>Age</label>
+  <input type="number" id="age">
+
+  <label>Weight (kg)</label>
+  <input type="number" id="weight">
+
+  <label>Do you Smoke?</label>
+  <select id="smoke">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+
+  <label>Do you have Diabetes?</label>
+  <select id="diabetes">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+
+  <label>Blood Pressure Level</label>
+  <select id="bp">
+    <option value="normal">Normal</option>
+    <option value="high">High</option>
+  </select>
+
+  <button onclick="predictRisk()">Predict Risk</button>
+
+  <div id="riskResult" class="result"></div>
+</div>
+
+<div class="container">
+  <h2>Book Doctor Appointment</h2>
+
+  <label>Full Name</label>
+  <input type="text" id="name">
+
+  <label>Email</label>
+  <input type="email" id="email">
+
+  <label>Select Doctor</label>
+  <select id="doctor">
+    <option>Dr. Smith - Cardiologist</option>
+    <option>Dr. John - General Physician</option>
+    <option>Dr. Alice - Diabetologist</option>
+  </select>
+
+  <label>Appointment Date</label>
+  <input type="date" id="date">
+
+  <button onclick="bookAppointment()">Book Appointment</button>
+
+  <div id="appointResult" class="result success"></div>
+</div>
+
+<script>
+function predictRisk(){
+  let age = parseInt(document.getElementById('age').value);
+  let weight = parseInt(document.getElementById('weight').value);
+  let smoke = document.getElementById('smoke').value;
+  let diabetes = document.getElementById('diabetes').value;
+  let bp = document.getElementById('bp').value;
+
+  let score = 0;
+
+  if(age > 50) score += 2;
+  if(weight > 90) score += 2;
+  if(smoke === "yes") score += 2;
+  if(diabetes === "yes") score += 2;
+  if(bp === "high") score += 2;
+
+  let result = "";
+  if(score <= 2){
+    result = "Low Health Risk ✅";
+  } else if(score <= 6){
+    result = "Moderate Health Risk ⚠️";
+  } else {
+    result = "High Health Risk ❗ Consult a doctor immediately.";
+  }
+
+  document.getElementById('riskResult').innerText = result;
+}
+
+function bookAppointment(){
+  let name = document.getElementById('name').value;
+  let date = document.getElementById('date').value;
+
+  if(name === "" || date === ""){
+    alert("Please fill all details");
+    return;
+  }
+
+  document.getElementById('appointResult').innerText =
+    "Appointment booked successfully for " + name + " on " + date;
+}
+</script>
+
+</body>
+</html>
